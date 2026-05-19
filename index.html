@@ -3,71 +3,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio</title>
+<title>Freelancer Portfolio</title>
 
 <style>
 body{
     margin:0;
     font-family:Arial;
-    background:#0f172a;
+    background:#0a0f1c;
     color:white;
-    text-align:center;
+    scroll-behavior:smooth;
 }
 
+/* NAV */
 nav{
-    background:#111827;
-    padding:15px;
     position:fixed;
-    width:100%;
     top:0;
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:15px;
+    z-index:1000;
 }
 
 nav a{
     color:white;
-    margin:10px;
     text-decoration:none;
+    transition:0.3s;
 }
 
+nav a:hover{
+    color:#00d4ff;
+    transform:scale(1.1);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+    text-shadow:0 0 20px #00d4ff;
+}
+
+.hero p{
+    opacity:0.8;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#00d4ff;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:white;
+    color:black;
+}
+
+/* SECTION */
 section{
     padding:100px 20px;
+    text-align:center;
 }
 
+/* CARD */
 .card{
-    background:#1f2937;
-    padding:15px;
+    background:rgba(255,255,255,0.06);
+    padding:20px;
     margin:10px;
-    border-radius:10px;
+    border-radius:15px;
     display:inline-block;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+    width:250px;
 }
 
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #00d4ff;
+}
+
+/* SKILL */
+.skill-bar{
+    width:80%;
+    margin:auto;
+}
+
+.bar{
+    background:#1f2937;
+    border-radius:10px;
+    margin:10px 0;
+    overflow:hidden;
+}
+
+.fill{
+    height:10px;
+    background:#00d4ff;
+}
+
+/* INPUT */
+input, textarea{
+    width:80%;
+    padding:12px;
+    margin:6px;
+    border:none;
+    border-radius:8px;
+}
 </style>
 </head>
 
 <body>
 
+<!-- NAV -->
 <nav>
 <a href="#home">Home</a>
 <a href="#about">About</a>
+<a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
 </nav>
 
-<section id="home">
-<h1>👋 Hello</h1>
-<p>Portfolio Website Working</p>
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>Hi, I'm Abir 👋</h1>
+<p>Freelance Web Developer | Frontend Expert</p>
+
+<button class="btn">Hire Me</button>
+<button class="btn">View Work</button>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
-<h2>About</h2>
-<p>I am learning web development.</p>
+<h2>About Me</h2>
+<p>I am a passionate web developer building modern websites and UI systems.</p>
 </section>
 
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+
+<div class="skill-bar">
+
+HTML
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+
+CSS
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+
+JavaScript
+<div class="bar"><div class="fill" style="width:80%"></div></div>
+
+GitHub
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+
+</div>
+</section>
+
+<!-- PROJECTS (GitHub Auto Load) -->
 <section id="projects">
-<h2>Projects</h2>
+<h2>My GitHub Projects</h2>
+<div id="repoList"></div>
+</section>
 
-<div class="card">Project 1</div>
-<div class="card">Project 2</div>
-<div class="card">Project 3</div>
+<script>
+fetch("https://api.github.com/users/07alpha/repos")
+.then(res => res.json())
+.then(data => {
+    let container = document.getElementById("repoList");
 
+    data.forEach(repo => {
+        let div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+            <h3>${repo.name}</h3>
+            <p>${repo.description || "No description"}</p>
+            <a href="${repo.html_url}" target="_blank" style="color:#00d4ff;">View Code</a>
+        `;
+
+        container.appendChild(div);
+    });
+});
+</script>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Hire Me</h2>
+
+<input placeholder="Your Name"><br>
+<input placeholder="Email"><br>
+<textarea placeholder="Project Details"></textarea><br>
+
+<button class="btn" onclick="alert('Request Sent!')">Send Request</button>
 </section>
 
 </body>
